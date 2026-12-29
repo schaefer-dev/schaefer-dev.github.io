@@ -17,30 +17,37 @@
     Desktop app for reviewing what coding agents build across multiple repositories,
     with Git diffs, branch comparisons and an embedded herdr terminal.
   description: |
-    Working with coding agents across several repositories means keeping track of which agents need input and reviewing the changes they leave behind. Branchboard brings that workflow into one desktop window on macOS and Windows. Repositories can be grouped and pinned, while agent states from herdr show who is working, blocked or done. An embedded herdr terminal sits beside syntax-highlighted Git diffs, so I can move between an agent and its changes without switching apps. Files can be staged or unstaged, branches compared against a configurable mainline and commits inspected before switching branches. Built with Tauri 2, Rust, Svelte 5 and TypeScript, Branchboard uses the installed Git CLI and also works as a multi-repository Git GUI without herdr. The app is in active development, with installers available through GitHub Releases.
+    Working with coding agents across several repositories means keeping track of which agents need input and reviewing the changes they leave behind. Branchboard brings that workflow into one desktop window on macOS and Windows. Repositories can be grouped and pinned, while agent states from herdr show who is working, blocked or done. An embedded herdr terminal sits beside syntax-highlighted Git diffs, so I can move between an agent and its changes without switching apps. Comments on lines or whole files go straight into the agent's input as a review, and notifications tell me when an agent needs input or has finished. Files can be staged or unstaged, branches compared against a configurable mainline and commits inspected before switching branches. Built with Tauri 2, Rust, Svelte 5 and TypeScript, Branchboard uses the installed Git CLI and also works as a multi-repository Git GUI without herdr. The app is in active development, with installers available through GitHub Releases.
 
-- id: wearwise
-  title: "WearWise"
-  tags: [Swift, SwiftUI, SwiftData, CloudKit]
-  image: /assets/projects/wearwise.jpg
-  image_alt: "WearWise on iPhone and Mac: the What to Wear screen next to a logged hike with its outfit and weather"
+- id: llm-benchmark
+  title: "Local LLM Coding Benchmark"
+  tags: [Python, Docker, Local LLMs, Coding Agents]
+  cover:
+    - "Hidden tests"
+    - "Multi-stage agent tasks"
+    - "Throughput · blind code review"
   featured: true
   summary: >-
-    Native iPhone and Mac app that suggests what to wear outdoors, based on what
-    kept me comfortable in similar weather before.
+    Benchmark that shows which locally hosted language models are good enough
+    for real coding work, and how fast they are.
   description: |
-    Weather forecasts tell you the temperature, but not that you personally run cold below 8 °C in the wind. WearWise is a native iPhone and Mac app built with SwiftUI and SwiftData that logs what I wore on a hike, run or ride together with the weather conditions and how comfortable I was, rated separately per body zone on a thermal scale. Before heading out, "What to Wear" ranks past outings by how similar the conditions were and how comfortable I felt, and suggests the outfit that worked. Outings can be started from Apple Health workouts, wardrobe and history sync across devices via CloudKit, and everything can be exported to a portable JSON file. The app is planned to be published soon.
+    Public leaderboards say little about how a quantized model performs on my own hardware. This benchmark compares local models in three suites. The quick suite has 59 single tasks, such as finding planted bugs, writing tests that catch broken implementations, making design decisions and extending existing code. In the deep suite, a coding agent works through tasks in several stages with a fresh session each time, so it has to live with its own earlier design. The throughput suite measures speed under mixed load and with up to five parallel agents.
 
-- id: morrow
-  title: "Morrow"
-  tags: [Swift, AppKit, UIKit, CloudKit]
-  image: /assets/projects/morrow.jpg
-  image_alt: "Morrow: the calm, native to-do app for Mac and iPhone, built with AppKit, UIKit and iCloud sync"
+    Hidden tests score the results, and reference solutions check the tasks themselves. In a separate review, a stronger model looks for flaws without knowing which model wrote the code. Its verdict is the median of three votes and is never mixed with the test results. Quality and speed are reported separately, and the reports state where the sample is too small to draw conclusions. I have compared five models so far and use the results to choose models for my own agents.
+
+- id: velo
+  title: "Velo"
+  tags: [JavaScript, Node.js, SwiftUI, SQLite]
+  image: /assets/projects/velo.webp
+  image_alt: "Velo: training calendar with weekly totals, planned workouts and recovery values on desktop and phone, showing demo data"
+  featured: true
   summary: >-
-    A calm, native to-do app for Mac and iPhone with private, end-to-end
-    encrypted iCloud sync.
+    Local-first training calendar and analysis for the web and iPhone, from
+    planning workouts to power-duration modelling.
   description: |
-    Morrow is my personal task manager. I built it to feel quiet and fast, with AppKit on Mac and UIKit on iPhone. Both apps are native and share a Swift 6 core, with no web views or cross-platform layers. Morrow stores data locally in SQLite via GRDB. You can undo every change and type dates the way you say them ("next fri", "in 3 days"). Mac and iPhone sync through a custom, platform-independent sync engine with field-level merging on top of CloudKit's `CKSyncEngine`, verified by deterministic convergence simulations on every change. Morrow can import Things 3 tasks and has an opt-in Obsidian integration. An App Store release for Mac and iPhone is planned.
+    Velo is the training platform I built for myself as a self-coached cyclist. A calendar combines completed rides, planned workouts, recovery values and personal records, and forecasts how a plan will affect fitness and form. The analysis covers fitness and fatigue, power curves, Critical Power, time in zone, automatically detected intervals and a step-by-step comparison of each ride with its plan. All metrics are computed from the raw recordings and can be validated against intervals.icu, which also serves as the main data source.
+
+    The web app runs on Node.js without any third-party dependencies or build step and keeps everything in a local database. A native SwiftUI app for iPhone adds Home and Lock Screen widgets, reads sleep and heart rate data from Apple Health and accepts check-ins and notes offline. A rule-based coach suggests the session of the day. A local language model can propose training blocks, but only within the coach's rules and after I confirm them.
 
 - id: supernote-viewer
   title: "Sumi for Supernote"
@@ -59,6 +66,43 @@
 
     On the Mac, notebooks open with a double-click, either in Sumi's own window or as generated PDFs in Apple's Preview, and preview with Space through a Quick Look extension. Sumi's window also supports live reload while writing on the device and a calibrated measuring tool for floor plans. On iPhone and iPad, a SwiftUI app reads the Supernote library from Dropbox with read-only access, keeps it available offline, and adds handwriting search, page titles, bookmarks, favorites and PDF export. There are no accounts and no tracking, everything is rendered on the device, Mac releases are shipped as signed and notarized DMGs, and the iOS app is available [free on the App Store](https://apps.apple.com/app/id6831759227).
 
+- id: morrow
+  title: "Morrow"
+  tags: [Swift, AppKit, UIKit, CloudKit]
+  image: /assets/projects/morrow.jpg
+  image_alt: "Morrow: the calm, native to-do app for Mac and iPhone, built with AppKit, UIKit and iCloud sync"
+  summary: >-
+    A calm, native to-do app for Mac, iPhone, iPad and Apple Watch with private,
+    end-to-end encrypted iCloud sync.
+  description: |
+    Morrow is my personal task manager. I built it to feel quiet and fast, with AppKit on Mac and UIKit on iPhone and iPad. The apps are native and share a Swift 6 core, with no web views or cross-platform layers. Morrow stores data locally in SQLite via GRDB. You can undo every change and type dates the way you say them ("next fri", "in 3 days"). Devices sync through a custom, platform-independent sync engine with field-level merging on top of CloudKit's `CKSyncEngine`, verified by deterministic convergence simulations on every change. An Apple Watch app captures to-dos by dictation, and a project can be shown as a shopping list with icon tiles. An opt-in MCP server on the Mac lets AI agents read and organize to-dos, with every change logged and revertible. Morrow can also import Things 3 tasks and has an opt-in Obsidian integration. An App Store release for Mac and iPhone is planned.
+
+- id: wearwise
+  title: "WearWise"
+  tags: [Swift, SwiftUI, SwiftData, CloudKit]
+  image: /assets/projects/wearwise.jpg
+  image_alt: "WearWise on iPhone and Mac: the What to Wear screen next to a logged hike with its outfit and weather"
+  summary: >-
+    Native iPhone and Mac app that suggests what to wear outdoors, based on what
+    kept me comfortable in similar weather before.
+  description: |
+    Weather forecasts tell you the temperature, but not that you personally run cold below 8 °C in the wind. WearWise is a native iPhone and Mac app built with SwiftUI and SwiftData that logs what I wore on a hike, run or ride together with the weather conditions and how comfortable I was, rated separately per body zone on a thermal scale. Before heading out, "What to Wear" ranks past outings by how similar the conditions were and how comfortable I felt, and suggests the outfit that worked. Outings can be started from Apple Health workouts, wardrobe and history sync across devices via CloudKit, and everything can be exported to a portable JSON file. The app is planned to be published soon.
+
+- id: order-tracking
+  title: "Order Tracking"
+  tags: [Python, FastAPI, React, SwiftUI]
+  cover:
+    - "Orders, parcels & refunds"
+    - "Local receipt recognition"
+    - "Web · iPhone · Mac · MCP"
+  summary: >-
+    Self-hosted record of orders, parcels, returns, receipts and subscriptions
+    that fills itself from email and scanned receipts.
+  description: |
+    Information about a single purchase is usually spread across order confirmations, carrier emails, receipts and payments. Order Tracking brings it together in one self-hosted system and keeps an eye on return windows, warranties, outstanding refunds and subscription renewals. Emails and receipts are processed locally with Apple's text recognition and a local language model, without any cloud AI.
+
+    The main design question was how much to automate. Clear facts are applied automatically, while ambiguous matches become proposals in a keyboard-driven inbox, and automatic links can be undone. A FastAPI backend with SQLite serves a React web app, a SwiftUI app for iPhone and Mac with widgets and a receipt scanner, and an MCP server for AI agents with scoped access.
+
 - id: bird-radar
   title: "Bird Radar"
   tags: [Python, FastAPI, SQLAlchemy, MCP]
@@ -68,18 +112,46 @@
     Local-first sighting tracker that consolidates public bird observations,
     flags species I haven't seen yet and plans my field days.
   description: |
-    Interesting bird sightings are scattered across several public observation platforms, each with its own coverage, data format and rate limits. Bird Radar normalizes bird and mammal observations from these sources into a single local-first database. Aggressive caching and per-source throttling keep the load on these community services minimal. Sightings are matched against my personal life list and wishlist to surface species I have not yet observed, combined with a reviewed rarity catalog. Getting rarity detection right required careful reverse engineering, for example reading the per-observation rarity colour instead of misleading atlas category icons. A mobile-friendly FastAPI web UI with a daily field plan, map views with marker clustering and a coverage view for planning historical backfills runs on a Raspberry Pi reachable via Tailscale. An MCP server gives Claude read-only access to the data, so I can plan birding trips in natural language. The project is backed by SQLAlchemy and an extensive pytest suite.
+    Interesting bird sightings are scattered across several public observation platforms, each with its own coverage, data format and rate limits. Bird Radar normalizes bird and mammal observations from sixteen platforms into a single local-first database. Aggressive caching and per-source throttling keep the load on these community services minimal. Sightings are matched against my personal life list and wishlist to surface species I have not yet observed, combined with a reviewed rarity catalog. Getting rarity detection right required careful reverse engineering, for example reading the per-observation rarity colour instead of misleading atlas category icons. A mobile-friendly FastAPI web UI with a daily field plan, map views with marker clustering and a coverage view for planning historical backfills runs on a Raspberry Pi reachable via Tailscale. Photography plans collect observations, notes and spots for a trip and can be linked from Obsidian. An MCP server gives Claude read-only access to the data, so I can plan birding trips in natural language. The project is backed by SQLAlchemy and an extensive pytest suite.
 
 - id: local-ai-assistant
   title: "Local AI Assistant with Hermes Agent"
-  tags: [Hermes Agent, Qwen, MCP, Local LLMs]
+  tags: [Hermes Agent, oMLX, MCP, Local LLMs]
   image: /assets/projects/local-ai-assistant.webp
   image_alt: "Local AI Assistant with Hermes Agent: a flat teal chat symbol connected to mail, notes, tasks and cycling icons on a dark background"
   summary: >-
-    A personal assistant on locally hosted Qwen models that organizes mail,
+    A personal assistant on locally hosted language models that organizes mail,
     notes and todos, with all data under my own control.
   description: |
-    To keep personal data under my own control, I run a Hermes agent on locally hosted Qwen models as my personal assistant. It organizes my email, takes notes and keeps track of tasks. MCP servers connect it to services including Gmail, iCloud and intervals.icu, which I use to track performance and plan training. I use the project to see how much local models can handle in everyday tasks. I apply what I learn directly in my professional work with LLM agents.
+    To keep personal data under my own control, I run a Hermes agent on locally hosted models as my personal assistant. It takes notes and keeps track of tasks. MCP servers connect it to services including Gmail, iCloud and intervals.icu, which I use to track performance and plan training. Sorting email has moved into its own Python service. A local model only classifies one message at a time and has no tools, while plain code reads the mailbox and applies the labels. A new model has to prove itself on synthetic and real mail before it takes over. A voice prototype adds spoken German conversations from the iPhone, with speech recognition, language model and speech output all running on my Mac and direct access to my to-dos in Morrow.
+
+    I use the project to see how much local models can handle in everyday tasks. I apply what I learn directly in my professional work with LLM agents.
+
+- id: immich-tools
+  title: "Immich Companion Apps"
+  tags: [Python, TypeScript, Svelte, Local LLMs]
+  cover:
+    - "AI photo search"
+    - "GPS & camera clock repair"
+    - "Photo show & quiz"
+  summary: >-
+    Three companion apps for a self-hosted Immich photo library: local AI search,
+    location repair and a photo show for the living room.
+  description: |
+    [Immich](https://immich.app) is an open-source, self-hosted photo library. I built three apps that work next to an unmodified installation through its API. **Immich AI** describes every photo and video with a vision model on my own Mac and makes the library searchable by subject, person, place and time in one query, so no photo leaves my machines. **Immich GPS** places holiday photos on a map, moment by moment, and corrects cameras that kept the wrong time zone while travelling. Changes stay drafts until they are saved, and the previous values are logged so a save can be rolled back. **Immich Fotoshow** turns an iPad into a photo frame that picks anniversaries and past trips, and includes a quiz in which everyone in the room guesses place and year on their phone.
+
+- id: home-3d
+  title: "Walkable 3D Home"
+  tags: [JavaScript, Three.js, Blender, Unreal Engine]
+  image: /assets/projects/home-3d.webp
+  image_alt: "Rendering of a dining area in the evening, with three globe lamps above a wooden table, indirect ceiling light and a kitchen in the background"
+  summary: >-
+    Interactive 3D model for experiencing a home before it is built, in the
+    browser, in VR and as photorealistic renderings.
+  description: |
+    Floor plans make it hard to judge how a room will feel. This project turns a design into a home you can walk through in the browser on a computer, phone or tablet, or in VR on a Meta Quest 3. Materials, furniture and lighting moods can be compared before any decision is final.
+
+    The whole model is described once in plain JavaScript modules. The 2D plan, the real-time Three.js scene, the photorealistic Blender renderings and an Unreal Engine walkthrough in development are all generated from it, so a change never has to be modelled twice. Automated tests compare the generated scene with a known good state. To keep phones and tablets fluid and cool, the app only draws when something changes, and a fixed pool of lights follows the viewer instead of rendering every lamp.
 
 - id: karoo-decoupling
   title: "Karoo Aerobic Decoupling Extension"
@@ -87,7 +159,6 @@
   image: /assets/projects/karoo-decoupling.jpg
   image_alt: "Karoo Decoupling: live aerobic decoupling and W' balance data fields on a Hammerhead Karoo"
   repo: https://github.com/schaefer-dev/karoo-decoupling
-  featured: true
   summary: >-
     Bike computer extension that shows live aerobic decoupling and W′ balance
     while riding.
@@ -126,22 +197,9 @@
   repo: https://github.com/schaefer-dev/ridestack
   summary: >-
     Self-hosted cycling archive with Garmin and Karoo sync, automatic route
-    grouping and a personal heatmap.
+    grouping, climb detection and a personal heatmap.
   description: |
-    Ride Stack brings my road, gravel and MTB rides into one self-hosted archive. It syncs rides from Garmin Connect and Hammerhead Karoo or imports GPX and FIT files, linking duplicate recordings from different sources to the same ride. Rides that follow the same path are grouped into routes automatically, so I can see how often I ride a loop and compare my times. An interactive heatmap can be filtered by bike type, and clicking any location lists every ride that passed it. Road and trail sections can be rated and tagged with surface conditions to help plan future rides. Built with TypeScript, React, Leaflet, Node.js, Express and SQLite, it keeps the database and original files on my own machine and is light enough to run on a Raspberry Pi.
-
-- id: training-platform
-  title: "Training Platform"
-  tags: [Swift, SwiftUI, GRDB, FIT]
-  cover:
-    - "Fitness & fatigue"
-    - "Power-duration models"
-    - "Native macOS · local-first"
-  summary: >-
-    Native, local-first macOS app for analysing my cycling training, from
-    fitness and fatigue to power-duration modelling.
-  description: |
-    An early-stage training analysis app for a self-coached endurance athlete, with a calendar, fitness and fatigue charts, power curves, power-duration model fitting and detailed activity analysis. All metrics are computed on the device from raw data streams, imported through a dependency-free FIT decoder or synced from intervals.icu, and every formula is documented. A developer tool generates synthetic multi-year datasets for benchmarks and validates the computed metrics against intervals.icu.
+    Ride Stack brings my road, gravel and MTB rides into one self-hosted archive. It syncs rides from Garmin Connect and Hammerhead Karoo or imports GPX and FIT files, linking duplicate recordings from different sources to the same ride. Rides that follow the same path are grouped into routes automatically, so I can see how often I ride a loop and compare my times. An interactive heatmap can be filtered by bike type, and clicking any location lists every ride that passed it. Climbs are found automatically from the elevation data, so I can compare my times on them across all routes. When I don't know where to ride, it suggests rated routes that fit the available time or distance, taking the current wind into account. It also tracks chain wax and wear per bike and publishes reminders as a task feed for to-do apps. Built with TypeScript, React, Leaflet, Node.js, Express and SQLite, it keeps the database and original files on my own machine and is light enough to run on a Raspberry Pi.
 
 - id: obsidian-pdf-mirror
   title: "Obsidian PDF Mirror"

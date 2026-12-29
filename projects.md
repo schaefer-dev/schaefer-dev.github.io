@@ -18,7 +18,7 @@ description: "Personal side projects, work projects at semvox and university pro
 
 <section class="projects-section">
 <h2 id="personal">Side projects</h2>
-<p class="section-intro">Projects I build in my free time to improve my development workflows and solve problems from my own hobbies (birding, cycling, photography, note-taking). Most of them are open source on GitHub.</p>
+<p class="section-intro">Projects I build in my free time to improve my development workflows and solve problems from my own hobbies (birding, cycling, photography, note-taking). Several of them are open source on GitHub.</p>
 <div class="project-grid">
 {% for p in site.data.personal_projects %}
 {% include project-card.html project=p %}
@@ -63,6 +63,10 @@ description: "Personal side projects, work projects at semvox and university pro
 <section class="projects-section">
 <h2 id="other">Other projects</h2>
 <ul>
+  <li>Open source contribution to the LLM inference server oMLX: <a href="https://github.com/jundot/omlx/pull/6796">model-independent API aliases</a></li>
+  <li>Hands-free audio mode and an Apple Watch app for the open source OpenCode mobile app, in my own fork</li>
+  <li>Homelab dashboard with uptime history, alerts and a native Mac menu bar app</li>
+  <li>Finder quick action that compresses PDFs and makes scans searchable</li>
   <li>Teaching myself Python</li>
   <li>Teaching myself Rust</li>
   <li>Teaching myself Swift</li>
